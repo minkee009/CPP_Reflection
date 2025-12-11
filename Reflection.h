@@ -47,11 +47,11 @@ CopyFieldPOD(void* dest, const void* src)
 		using ThisClass = klassName; \
 		static MetaClass GetMetaClass() { \
 			MetaClass metaClass; \
-			metaClass.className = u8#klassName;
+			metaClass.className = #klassName;
 
 #define META_FIELD(fieldName) \
 	metaClass.fields.push_back(MetaField{ \
-		u8#fieldName, \
+		#fieldName, \
 		offsetof(ThisClass, fieldName), \
 		sizeof(((ThisClass*)0)->fieldName), \
 		[](void* dest, const void* src) { \
